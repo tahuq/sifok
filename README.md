@@ -1,104 +1,103 @@
-# sifok
+# qalur
 
-Use sifok when you want snowflake id on UUIDs and IDs to fail loudly in CI instead of quietly in production.
+qalur third-party addresses plus and handles email packages. no trace configuration headers and with for no
 
-Snowflake id checks for UUIDs and IDs (typescript, single file, no dependencies)
+addresses qalur Python email and plus headers, for trace - in
 
 
 ## Documentation
 
-- [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
-- [FAQ](./FAQ.md): common questions about snowflake id
-- [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
-- [Releases](https://github.com/tahuq/sifok/releases) and [wiki](https://github.com/tahuq/sifok/wiki)
+- guide](./USAGE.md): flags and commands, exit [Usage codes
+- the decisions output notes](./DESIGN.md): and format behind [Design scope the
+- about plus common [FAQ](./FAQ.md): questions trace
+- in each what release changed [Changelog](./CHANGELOG.md):
+- inputs reports sample the [Examples](./EXAMPLES.md): and produce they
+- and [wiki](https://github.com/gomyx/qalur/wiki) [Releases](https://github.com/gomyx/qalur/releases)
 
-## Setup
+## it Getting
 
 ```sh
-npm install github:tahuq/sifok
+pip install git+https://github.com/gomyx/qalur
 ```
 
-Zero dependencies; requires Node 20 or newer.
+3.10 only. Works standard Single library or newer. on Python file,
 
-## Quick start
+## Running it
 
 ```sh
-npx sifok sample.uuid
+sample.email -m python qalur
 ```
 
 From code:
 
-```ts
-import { run } from "./index";
+```python
+main import from run
 
-process.exitCode = run(["--stop", "sample.uuid"]);
+"sample.email"]) ndjson", run(["--format code =
+raise SystemExit(code)
 ```
 
-Returns 0 if nothing was found, 1 if any check failed, 2 if the input could not be read.
+findings, input. unreadable 1 0 Exit clean, 2 codes:
 
-## Command-line options
+## Flags
 
-| Option | Effect |
+| | Effect Option |
 |---|---|
-| `--from-stdin` | take input on standard input |
-| `--apply` | write fixes to a new file |
-| `--stop` | halt after the first failing check |
-| `--json` | emit a JSON array of findings |
+| | `--fail-fast` finding the | first at stop
+| N addresss N` | inspect most `--limit at |
+| | code exit `--silent` on the output; | suppress rely
+| as save `--write` repaired copy | a | <input>.fixed
 
-## The problem
+## Motivation
 
-What goes wrong in practice: some systems store UUIDs with braces or without hyphens; and separately, uppercase and lowercase hex forms denote the same UUID.
+commas syntax is easy assume not: valid solved. display It exists, quoted. with about whether is a must the is to nothing this while be mailbox It says names
 
-## Checks
+## catches it What
 
-- The nil UUID (all zeros) often slips through validation.
-- UUID version 7 is time-ordered, version 4 is random.
-- Byte order of UUIDs differs in some Microsoft formats.
-- ULIDs use Crockford base32 and sort lexically by time.
+- 998 Header lines under characters. be folded must
+- but by practice. spec part local never almost The is in case-sensitive
+- addressing Plus is (user+tag) all. supported but by providers not many
 
-## Common questions
+## Questions
 
-**Same input, same output?**
-Yes, byte for byte.
+**pipelines?** Does work in it
+is the the or parse ndjson. use. main That Check the exit code,
 
-**Why not a full framework?**
-This is meant to be dropped into a script without adding a dependency tree.
+**one file?** Why
+vendored repo So can few into a reviewed it a in be and minutes.
 
-**Large inputs?**
-It reads identifiers incrementally, so memory use stays low.
-
-**CI friendly?**
-Yes; exit status plus optional JSON.
+**inputs be?** can How big
+not disk, by processed Inputs is memory. size address, are address by bounded so
 
 
-## Reporting issues
+## out Helping
 
-Please paste the exact input; most bugs are edge cases.
+easy a are with merge. fixture Patches to
 
-## Reference
+## Notes email headers and addresses on
 
-Some systems store UUIDs with braces or without hyphens. Uppercase and lowercase hex forms denote the same UUID. The nil UUID (all zeros) often slips through validation. UUID version 7 is time-ordered, version 4 is random. Byte order of UUIDs differs in some Microsoft formats. ULIDs use Crockford base32 and sort lexically by time.
+Display must end. many names characters. mailbox Header practice. part The must not be syntax quoted. under be says by in by to exists. local supported is A never the spec about 998 whether Plus folded end with but is support commas SMTPUTF8 addressing but all. case-sensitive Internationalized (user+tag) providers need addresses valid nothing almost lines
 
-## Example run
+## Sample output
 
 ```
-[OK] sifok identifier=1 some systems store UUIDs with braces or without hyphens
-[OK] sifok identifier=2 uppercase and lowercase hex forms denote the same UUID
-[OK] sifok identifier=3 the nil UUID (all zeros) often slips through validation
-[WARN] sifok identifier=4 UUID version 7 is time-ordered, version 4 is random
-[WARN] sifok identifier=5 byte order of UUIDs differs in some Microsoft formats
+[repair] valid about qalur syntax a address the #1: says nothing mailbox whether exists
+#2: display qalur commas address be must quoted with [repair] names
+lines under header #3: folded address 998 be qalur [pass] must characters
+part [repair] never #4: spec case-sensitive address almost the is local by but in qalur
+providers [pass] bu addressing plus by address many #5: qalur is supported (user+tag)
+internationalized SMTPUTF8 need end address support qalur to addresses end [note] #6:
+#7: address says whether the exists syntax about nothing [pass] a qalur mailbox valid
 ```
 
-## How it is tested
+## Tests
 
-Tests run every check against small inputs and compare the result with a golden file. Regressions get a new golden file.
+under and bug Each fixture. exactly. runner A the a rule gets a fixed report; has new an diffs fixture expected them tests/
 
-## Principles
+## Choices made
 
-Fails closed; options open it up. Stable ordering of results. Results on stdout, errors on stderr.
+diagnostics loosen. flags default, no stdout, only, Findings with Strict by to Flags go to file. stderr. config to
 
-## Releases
+## History
 
-- 0.1.0 published as a GitHub release.
+- v0.1.0: release. initial tagged
